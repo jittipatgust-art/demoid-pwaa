@@ -565,12 +565,11 @@
   }
 
   .landscape-card-stage {
-    /* ใช้ค่าความกว้างจอ (vw) เป็นตัวตั้ง เพื่อให้ด้านแคบของบัตรไม่ล้นขอบซ้าย-ขวาของจอมือถือเด็ดขาด */
-    width: min(86vh, calc(88vw * 1.586));
-    height: min(calc(86vh / 1.586), 88vw);
+    width: min(94vh, calc(94vw * 1.586));
+    height: min(calc(94vh / 1.586), 94vw);
     transform: rotate(90deg);
     background: transparent;
-    border-radius: 18px;
+    border-radius: 16px;
     padding: 0;
     box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
     position: relative;
@@ -580,7 +579,6 @@
     animation: zoomInLandscape 0.22s ease-out;
     overflow: hidden;
   }
-
   @keyframes zoomInLandscape {
     from {
       opacity: 0;
