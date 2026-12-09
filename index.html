@@ -565,9 +565,11 @@
   }
 
   .landscape-card-stage {
-    /* บังคับความยาวบัตรให้ใหญ่เกือบเต็มความสูงจอ (82vh) และความกว้างพอดีจอ (92vw) */
-    width: 82vh;
-    height: min(52vh, 92vw);
+    width: 82vh !important;
+    height: min(52vh, 92vw) !important;
+    max-width: none !important;
+    max-height: none !important;
+    flex-shrink: 0 !important;
     transform: rotate(90deg);
     background: transparent;
     border-radius: 18px;
@@ -596,16 +598,6 @@
     height: 100% !important;
     border-radius: 18px;
     object-fit: fill;
-  }
-  @keyframes zoomInLandscape {
-    from {
-      opacity: 0;
-      transform: rotate(90deg) scale(0.85);
-    }
-    to {
-      opacity: 1;
-      transform: rotate(90deg) scale(1);
-    }
   }
 
   /* ปลดล็อก aspect-ratio ของกรอบด้านในตอนขยาย เพื่อไม่ให้รูปถูกบีบหรือตัดขอบ */
