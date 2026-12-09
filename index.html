@@ -549,13 +549,11 @@
     border: 3px solid #fff;
   }
 
-  /* Modal ขยายรูปบัตรเป็นแนวนอนเต็มจอ (Landscape) */
+ /* Modal ขยายรูปบัตรเป็นแนวนอนเต็มจอ (Landscape) */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15, 18, 45, 0.35);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
+    background: rgba(10, 14, 45, 0.42);
     display: none;
     align-items: center;
     justify-content: center;
@@ -568,10 +566,10 @@
   }
 
   .landscape-card-stage {
-    /* คำนวณขนาดให้ใหญ่เต็มจอมือถือทั้งแนวตั้งและแนวนอนตามสัดส่วนบัตร 1.586:1 */
-    width: min(84vh, calc(92vw * 1.586));
-    height: min(calc(84vh / 1.586), 92vw);
-    transform: rotate(90deg);
+    /* บังคับให้ความยาวบัตรไม่เกิน 82% ของความสูงจอ และความกว้างบัตรไม่เกิน 90% ของความกว้างจอ */
+    width: min(82dvh, calc(90dvw * 1.586));
+    height: min(calc(82dvh / 1.586), 90dvw);
+    transform: rotate(-90deg);
     background: transparent;
     border-radius: 18px;
     padding: 0;
@@ -587,11 +585,11 @@
   @keyframes zoomInLandscape {
     from {
       opacity: 0;
-      transform: rotate(90deg) scale(0.85);
+      transform: rotate(-90deg) scale(0.85);
     }
     to {
       opacity: 1;
-      transform: rotate(90deg) scale(1);
+      transform: rotate(-90deg) scale(1);
     }
   }
 
@@ -611,7 +609,7 @@
     object-fit: cover;
   }
 
-  /* ปุ่มย้อนกลับ < มุมล่างซ้ายตามแบบในรูป */
+  /* ปุ่มย้อนกลับ < มุมล่างซ้าย */
   .modal-back-btn {
     position: fixed;
     bottom: calc(28px + env(safe-area-inset-bottom));
@@ -620,7 +618,7 @@
     height: 44px;
     border-radius: 50%;
     border: none;
-    background: rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.35);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     color: #ffffff;
@@ -635,8 +633,8 @@
   /* กรณีเปิดบนหน้าจอแนวนอนอยู่แล้ว */
   @media (orientation: landscape) {
     .landscape-card-stage {
-      width: min(88vw, calc(86vh * 1.586));
-      height: min(calc(88vw / 1.586), 86vh);
+      width: min(88dvw, calc(86dvh * 1.586));
+      height: min(calc(88dvw / 1.586), 86dvh);
       transform: rotate(0deg);
       animation: none;
     }
