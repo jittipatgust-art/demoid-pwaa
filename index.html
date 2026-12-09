@@ -563,18 +563,17 @@
   .modal-backdrop.open {
     display: flex;
   }
-.landscape-card-stage {
-    width: 66vh !important;
-    aspect-ratio: 1.586 / 1 !important;
-    height: auto !important;
+  .landscape-card-stage {
+    width: 82vh !important;
+    height: min(52vh, 92vw) !important;
     max-width: none !important;
     max-height: none !important;
     flex-shrink: 0 !important;
     transform: rotate(90deg);
-    background: transparent !important;
-    border-radius: 16px;
-    padding: 0 !important;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    background: transparent;
+    border-radius: 18px;
+    padding: 0;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     position: relative;
     display: flex;
     align-items: center;
@@ -588,18 +587,19 @@
     height: 100% !important;
     aspect-ratio: unset !important;
     padding: 0 !important;
-    border-radius: 16px;
-    box-shadow: none !important;
-    background: transparent !important;
+    border-radius: 18px;
+    box-shadow: none;
+    background: transparent;
   }
 
   .landscape-card-stage .card-frame img {
     width: 100% !important;
     height: 100% !important;
-    border-radius: 16px;
-    object-fit: fill !important;
-    display: block;
+    border-radius: 18px;
+    object-fit: fill;
   }
+  
+
   
   /* ปุ่มย้อนกลับ < มุมล่างซ้าย */
   .modal-back-btn {
