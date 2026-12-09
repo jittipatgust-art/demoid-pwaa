@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>DemoID — Mobile UI (PWA)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- PWA: เชื่อมต่อ Manifest และสีธีม -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2d3480">
+
+<!-- PWA: ตั้งค่าสำหรับ iOS (Safari) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DemoID">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<style>
+  :root {
+    --navy: #2d3480;
+    --navy-dark: #222866;
+    --navy-pill: rgba(16, 20, 58, 0.45);
+    --online-green: #16b942;
+    --badge-red: #ef4444;
+    --surface: #ffffff;
+    --surface-soft: #f2f3f8;
+    --ink: #1e2235;
+    --ink-muted: #6b7280;
+    --ink-disabled: #c4c8d4;
+    --line: #e5e7ef;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--navy);
+    color: var(--ink);
+    font-family: 'Noto Sans Thai', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  .app-shell {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+
+  /* 1. Header */
+  .app-header {
+    padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #fff;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .avatar-circle {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .user-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .greeting-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .online-badge {
+    background: var(--online-green);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+  }
+
+  .user-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .circle-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .notif-dot {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--badge-red);
+    border: 2px solid var(--navy);
+  }
+
+  /* 2. Card Showcase */
+  .card-section {
+    padding: 4px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card-frame {
+    width: 100%;
+    aspect-ratio: 1.586 / 1;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 6px;
+    box-shadow: 0 12px 26px rgba(10, 14, 45, 0.35);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+  }
+
+  /* การ์ดจำลองกรณีไม่มีไฟล์ card.png */
+  .card-fallback {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0b6e45 0%, #085535 72%, #f8faf9 72%, #f8faf9 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 18px;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .card-fallback-hole {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.25);
+  }
+
+  .card-fallback-title {
+    margin-left: auto;
+    margin-right: 14%;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #111827;
+    background: rgba(255,255,255,0.88);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  .card-fallback-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #0b6e45;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  .card-fallback-strip {
+    position: absolute;
+    bottom: 24px;
+    right: 0;
+    width: 28%;
+    height: 30px;
+    background: #cbd5e1;
+  }
+
+  .card-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .ctrl-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: var(--navy-pill);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .expand-pill-btn {
+    height: 34px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: none;
+    background: var(--navy-pill);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+
+  /* 3. Main White Sheet */
+  .main-sheet {
+    flex: 1;
+    background: var(--surface);
+    border-radius: 26px 26px 0 0;
+    padding: 10px 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .sheet-grabber {
+    width: 48px;
+    height: 4px;
+    border-radius: 999px;
+    background: #e2e5ef;
+    margin: 0 auto 2px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .section-link {
+    font-size: 13px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Service Menu Grid */
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .service-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .service-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--surface-soft);
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .service-label {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .service-item.disabled .service-circle {
+    background: #f6f7fa;
+    color: var(--ink-disabled);
+  }
+
+  .service-item.disabled .service-label {
+    color: var(--ink-disabled);
+  }
+
+  /* Banner Carousel */
+  .banner-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .banner-box {
+    width: 100%;
+    height: 112px;
+    border-radius: 16px;
+    background: linear-gradient(125deg, #27272a 0%, #18181b 100%);
+    color: #fff;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .banner-box img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .banner-box h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #f4f4f5;
+  }
+
+  .banner-box p {
+    margin: 0;
+    font-size: 11px;
+    color: #a1a1aa;
+  }
+
+  .banner-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #d1d5db;
+  }
+
+  .dot.active {
+    width: 24px;
+    border-radius: 999px;
+    background: var(--navy);
+  }
+
+  /* Announcements */
+  .announce-card {
+    border: 1.5px solid #c7d0ee;
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+  }
+
+  .announce-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #eef1fb;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .announce-info h4 {
+    margin: 0 0 2px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .announce-info p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* 4. Fixed Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border-top: 1px solid var(--line);
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: end;
+    z-index: 20;
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .nav-item.active {
+    color: var(--navy);
+  }
+
+  .nav-item.active::after {
+    content: "";
+    width: 34px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--navy);
+    margin-top: 2px;
+  }
+
+  .nav-scan-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+  }
+
+  .scan-fab {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -26px;
+    box-shadow: 0 6px 16px rgba(45, 52, 128, 0.35);
+    border: 3px solid #fff;
+  }
+
+  /* Modal ขยายรูปบัตร */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 14, 35, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 50;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 440px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 10px;
+    position: relative;
+  }
+
+  .modal-close {
+    margin-top: 12px;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: var(--navy);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="avatar-circle">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+          <path d="M9 32C9.8 26.8 13.5 24 18 24C22.5 24 26.2 26.8 27 32" fill="#1e2952"/>
+          <circle cx="18" cy="15.5" r="5.5" fill="#f6c4a8"/>
+          <path d="M12 14.5C12 10.5 14.8 8 18.5 8C21.8 8 24.2 10.1 24.5 13.5C22.5 12.6 19.5 12.3 16.5 12.8C14.6 13.1 13.2 13.8 12 14.5Z" fill="#6b3e26"/>
+        </svg>
+      </div>
+      <div class="user-meta">
+        <div class="greeting-line">
+          <span>สวัสดี</span>
+          <span class="online-badge">ONLINE</span>
+        </div>
+        <h1 class="user-name">นายสมดุล บาลานซ์</h1>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button type="button" class="circle-btn" aria-label="แจ้งเตือน">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="notif-dot"></span>
+      </button>
+      <button type="button" class="circle-btn" aria-label="ออกจากระบบ">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v10"/>
+          <path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Card Section -->
+  <section class="card-section">
+    <div class="card-frame" id="cardContainer">
+      <!-- หากอัปโหลดไฟล์ชื่อ card.png ไว้ใน GitHub รูปจะแสดงทันที ถ้าไม่มีจะแสดงการ์ดสำรองด้านล่าง -->
+      <img src="card.png" alt="รูปบัตร" onerror="this.style.display='none'; document.getElementById('fallbackCard').style.display='flex';">
+      <div class="card-fallback" id="fallbackCard" style="display:none;">
+        <div class="card-fallback-hole"></div>
+        <div class="card-fallback-title">MEMBER CARD</div>
+        <div class="card-fallback-badge">DEMO<br>CARD</div>
+        <div class="card-fallback-strip"></div>
+      </div>
+    </div>
+
+    <div class="card-controls">
+      <button type="button" class="ctrl-icon-btn" aria-label="ข้อมูลผู้ถือบัตร">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M5 20c1.5-4 12.5-4 14 0"/>
+        </svg>
+      </button>
+
+      <button type="button" class="expand-pill-btn" onclick="openCardModal()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"/>
+          <polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/>
+          <line x1="3" y1="21" x2="10" y2="14"/>
+        </svg>
+        <span>ขยายรูปบัตร</span>
+      </button>
+
+      <button type="button" class="ctrl-icon-btn" aria-label="พลิกบัตร">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+          <path d="M16 16h5v5"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Main White Bottom Sheet -->
+  <main class="main-sheet">
+    <div class="sheet-grabber"></div>
+
+    <!-- เมนูบริการ -->
+    <div>
+      <div class="section-head">
+        <h2>เมนูบริการ</h2>
+        <a href="#" class="section-link">ทั้งหมด ›</a>
+      </div>
+
+      <div class="service-grid">
+        <div class="service-item">
+          <div class="service-circle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="14" rx="2"/>
+              <circle cx="9" cy="10" r="2.2"/>
+              <path d="M6 15c.8-2 5.2-2 6 0"/>
+              <circle cx="16.5" cy="13.5" r="2.5"/>
+              <line x1="18.5" y1="15.5" x2="21" y2="18"/>
+            </svg>
+          </div>
+          <span class="service-label">ตรวจสอบ<br>ข้อมูล</span>
+        </div>
+
+        <div class="service-item">
+          <div class="service-circle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <polyline points="9 15 11 17 15 13"/>
+            </svg>
+          </div>
+          <span class="service-label">การรับรอง<br>เอกสาร</span>
+        </div>
+
+        <div class="service-item">
+          <div class="service-circle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.5 8 12 11.7 5.5 8 12 4.3zM5 9.8l6 3.4v6.5l-6-3.4V9.8zm8 9.9v-6.5l6-3.4v6.5l-6 3.4z"/>
+            </svg>
+          </div>
+          <span class="service-label">แจ้งย้าย<br>ที่อยู่</span>
+        </div>
+
+        <div class="service-item disabled">
+          <div class="service-circle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="13" cy="12" r="8"/>
+              <polyline points="13 8 13 12 16 14"/>
+              <line x1="2" y1="9" x2="5" y2="9"/>
+              <line x1="2" y1="12" x2="4" y2="12"/>
+              <line x1="2" y1="15" x2="5" y2="15"/>
+            </svg>
+          </div>
+          <span class="service-label">เร็วๆ นี้</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banner -->
+    <div class="banner-wrap">
+      <div class="banner-box">
+        <!-- หากมีไฟล์ banner.png อัปโหลดไว้ จะแสดงทับให้อัตโนมัติ -->
+        <img src="banner.png" alt="แบนเนอร์ประชาสัมพันธ์" onerror="this.style.display='none';">
+        <h3>แบนเนอร์ประชาสัมพันธ์</h3>
+        <p>สามารถอัปโหลดรูปชื่อ banner.png เพื่อเปลี่ยนภาพแบนเนอร์นี้ได้</p>
+      </div>
+      <div class="banner-dots">
+        <span class="dot"></span>
+        <span class="dot active"></span>
+      </div>
+    </div>
+
+    <!-- ประกาศทั้งหมด -->
+    <div>
+      <div class="section-head">
+        <h2>ประกาศทั้งหมด</h2>
+        <a href="#" class="section-link">ดูทั้งหมด ›</a>
+      </div>
+
+      <div class="announce-card">
+        <div class="announce-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </div>
+        <div class="announce-info">
+          <h4>ประกาศข่าวสารและอัปเดตระบบ</h4>
+          <p>แตะเพื่อดูรายละเอียดประกาศทั้งหมด</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Fixed Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="nav-item active">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5"/>
+        <path d="M5 9.5V20h5v-6h4v6h5V9.5"/>
+      </svg>
+      <span>หน้าแรก</span>
+    </div>
+
+    <div class="nav-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="8" y1="13" x2="16" y2="13"/>
+        <line x1="8" y1="17" x2="13" y2="17"/>
+      </svg>
+      <span>เอกสาร</span>
+    </div>
+
+    <div class="nav-scan-wrap">
+      <div class="scan-fab">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8V6a2 2 0 0 1 2-2h2"/>
+          <path d="M4 16v2a2 2 0 0 0 2 2h2"/>
+          <path d="M16 4h2a2 2 0 0 1 2 2v2"/>
+          <path d="M16 20h2a2 2 0 0 0 2-2v-2"/>
+          <line x1="7" y1="12" x2="17" y2="12" stroke-dasharray="2 2"/>
+        </svg>
+      </div>
+      <span>สแกน</span>
+    </div>
+
+    <div class="nav-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+        <polyline points="3 3 3 8 8 8"/>
+        <polyline points="12 7 12 12 15 14"/>
+      </svg>
+      <span>ประวัติ</span>
+    </div>
+
+    <div class="nav-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="8" x2="20" y2="8"/>
+        <circle cx="9" cy="8" r="2.5" fill="#fff"/>
+        <line x1="4" y1="16" x2="20" y2="16"/>
+        <circle cx="15" cy="16" r="2.5" fill="#fff"/>
+      </svg>
+      <span>ตั้งค่า</span>
+    </div>
+  </nav>
+</div>
+
+<!-- Modal ขยายรูปบัตร -->
+<div class="modal-backdrop" id="cardModal" onclick="closeCardModal()">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div id="modalCardClone"></div>
+    <button type="button" class="modal-close" onclick="closeCardModal()">ปิดหน้าต่าง</button>
+  </div>
+</div>
+
+<script>
+  function openCardModal() {
+    const source = document.getElementById('cardContainer').innerHTML;
+    const target = document.getElementById('modalCardClone');
+    target.innerHTML = '<div class="card-frame" style="box-shadow:none;">' + source + '</div>';
+    document.getElementById('cardModal').classList.add('open');
+  }
+
+  function closeCardModal() {
+    document.getElementById('cardModal').classList.remove('open');
+  }
+
+  // PWA Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .catch((err) => console.log('SW registration failed:', err));
+    });
+  }
+</script>
+</body>
+</html>
