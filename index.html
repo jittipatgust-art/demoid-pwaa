@@ -18,16 +18,15 @@
 <style>
   :root {
     --navy: #2d3480;
-    --navy-dark: #222866;
-    --navy-pill: rgba(16, 20, 58, 0.45);
+    --navy-pill: rgba(14, 18, 52, 0.42);
     --online-green: #16b942;
     --badge-red: #ef4444;
     --surface: #ffffff;
-    --surface-soft: #f2f3f8;
+    --surface-soft: #eff1f8;
     --ink: #1e2235;
     --ink-muted: #6b7280;
-    --ink-disabled: #c4c8d4;
-    --line: #e5e7ef;
+    --ink-disabled: #c5c9d6;
+    --line: #e6e8f0;
   }
 
   * {
@@ -76,7 +75,7 @@
     height: 46px;
     border-radius: 50%;
     background: #fff;
-    border: 2px solid rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.92);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -96,7 +95,7 @@
     align-items: center;
     gap: 6px;
     font-size: 13px;
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255, 255, 255, 0.92);
   }
 
   .online-badge {
@@ -150,9 +149,9 @@
     border: 2px solid var(--navy);
   }
 
-  /* 2. Card Showcase */
+  /* 2. ID Card Section (เต็มใบขอบมน ไม่มีกรอบขาวหนา) */
   .card-section {
-    padding: 4px 16px 18px;
+    padding: 2px 16px 18px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -161,19 +160,17 @@
   .card-frame {
     width: 100%;
     aspect-ratio: 1.586 / 1;
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 6px;
+    border-radius: 14px;
     box-shadow: 0 12px 26px rgba(10, 14, 45, 0.35);
     overflow: hidden;
     position: relative;
+    background: #e5e7eb;
   }
 
   .card-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 12px;
     display: block;
   }
 
@@ -181,65 +178,14 @@
   .card-fallback {
     width: 100%;
     height: 100%;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #0b6e45 0%, #085535 72%, #f8faf9 72%, #f8faf9 100%);
-    position: relative;
+    background: linear-gradient(135deg, #f3f6fb 0%, #dce6f5 100%);
     display: flex;
-    align-items: center;
-    padding: 18px;
-    color: #fff;
-    overflow: hidden;
-  }
-
-  .card-fallback-hole {
-    position: absolute;
-    top: 16px;
-    left: 20px;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: inset 0 1px 3px rgba(0,0,0,0.25);
-  }
-
-  .card-fallback-title {
-    margin-left: auto;
-    margin-right: 14%;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    color: #111827;
-    background: rgba(255,255,255,0.88);
-    padding: 4px 10px;
-    border-radius: 6px;
-  }
-
-  .card-fallback-badge {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    background: #0b6e45;
-    border: 3px solid #fff;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 10px;
-    font-weight: 800;
+    color: var(--navy);
     text-align: center;
-    line-height: 1.1;
-  }
-
-  .card-fallback-strip {
-    position: absolute;
-    bottom: 24px;
-    right: 0;
-    width: 28%;
-    height: 30px;
-    background: #cbd5e1;
+    padding: 16px;
   }
 
   .card-controls {
@@ -279,7 +225,7 @@
     cursor: pointer;
   }
 
-  /* 3. Main White Sheet */
+  /* 3. Main White Bottom Sheet */
   .main-sheet {
     flex: 1;
     background: var(--surface);
@@ -356,7 +302,7 @@
   }
 
   .service-item.disabled .service-circle {
-    background: #f6f7fa;
+    background: #f5f6fa;
     color: var(--ink-disabled);
   }
 
@@ -534,7 +480,7 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(10, 14, 35, 0.85);
+    background: rgba(10, 14, 35, 0.88);
     display: none;
     align-items: center;
     justify-content: center;
@@ -550,13 +496,12 @@
     width: 100%;
     max-width: 440px;
     background: #fff;
-    border-radius: 18px;
-    padding: 10px;
-    position: relative;
+    border-radius: 16px;
+    padding: 8px;
   }
 
   .modal-close {
-    margin-top: 12px;
+    margin-top: 10px;
     width: 100%;
     padding: 10px;
     border: none;
@@ -612,13 +557,11 @@
   <!-- Card Section -->
   <section class="card-section">
     <div class="card-frame" id="cardContainer">
-      <!-- หากอัปโหลดไฟล์ชื่อ card.png ไว้ใน GitHub รูปจะแสดงทันที ถ้าไม่มีจะแสดงการ์ดสำรองด้านล่าง -->
+      <!-- อัปโหลดรูปบัตรตั้งชื่อไฟล์ว่า card.png ไว้ในโฟลเดอร์เดียวกับ index.html -->
       <img src="card.png" alt="รูปบัตร" onerror="this.style.display='none'; document.getElementById('fallbackCard').style.display='flex';">
       <div class="card-fallback" id="fallbackCard" style="display:none;">
-        <div class="card-fallback-hole"></div>
-        <div class="card-fallback-title">MEMBER CARD</div>
-        <div class="card-fallback-badge">DEMO<br>CARD</div>
-        <div class="card-fallback-strip"></div>
+        <strong>ไม่พบไฟล์รูปภาพ card.png</strong>
+        <span style="font-size:12px; margin-top:4px;">อัปโหลดรูปบัตรตั้งชื่อ card.png ไว้ใน GitHub เพื่อแสดงผล</span>
       </div>
     </div>
 
@@ -714,10 +657,10 @@
     <!-- Banner -->
     <div class="banner-wrap">
       <div class="banner-box">
-        <!-- หากมีไฟล์ banner.png อัปโหลดไว้ จะแสดงทับให้อัตโนมัติ -->
+        <!-- อัปโหลดรูปแบนเนอร์ตั้งชื่อไฟล์ว่า banner.png ไว้ในโฟลเดอร์เดียวกับ index.html -->
         <img src="banner.png" alt="แบนเนอร์ประชาสัมพันธ์" onerror="this.style.display='none';">
         <h3>แบนเนอร์ประชาสัมพันธ์</h3>
-        <p>สามารถอัปโหลดรูปชื่อ banner.png เพื่อเปลี่ยนภาพแบนเนอร์นี้ได้</p>
+        <p>อัปโหลดรูปตั้งชื่อ banner.png เพื่อเปลี่ยนภาพแบนเนอร์</p>
       </div>
       <div class="banner-dots">
         <span class="dot"></span>
