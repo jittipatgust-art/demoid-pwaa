@@ -565,19 +565,37 @@
   }
 
   .landscape-card-stage {
-    width: min(94vh, calc(94vw * 1.586));
-    height: min(calc(94vh / 1.586), 94vw);
+    /* บังคับความยาวบัตรให้ใหญ่เกือบเต็มความสูงจอ (82vh) และความกว้างพอดีจอ (92vw) */
+    width: 82vh;
+    height: min(52vh, 92vw);
     transform: rotate(90deg);
     background: transparent;
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 0;
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     animation: zoomInLandscape 0.22s ease-out;
     overflow: hidden;
+  }
+
+  .landscape-card-stage .card-frame {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: unset !important;
+    padding: 0 !important;
+    border-radius: 18px;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .landscape-card-stage .card-frame img {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 18px;
+    object-fit: fill;
   }
   @keyframes zoomInLandscape {
     from {
