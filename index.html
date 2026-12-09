@@ -553,9 +553,9 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15, 18, 45, 0.72);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
+    background: rgba(15, 18, 45, 0.35);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
     display: none;
     align-items: center;
     justify-content: center;
@@ -568,25 +568,26 @@
   }
 
   .landscape-card-stage {
-    /* ขนาดการ์ดตอนหมุน 90 องศาบนหน้าจอมือถือแนวตั้ง */
-    width: min(82vh, 560px);
-    aspect-ratio: 1.586 / 1;
+    /* คำนวณขนาดให้ใหญ่เต็มจอมือถือทั้งแนวตั้งและแนวนอนตามสัดส่วนบัตร 1.586:1 */
+    width: min(84vh, calc(92vw * 1.586));
+    height: min(calc(84vh / 1.586), 92vw);
     transform: rotate(90deg);
-    background: #ffffff;
-    border-radius: 20px;
-    padding: 8px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    background: transparent;
+    border-radius: 18px;
+    padding: 0;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     animation: zoomInLandscape 0.22s ease-out;
+    overflow: hidden;
   }
 
   @keyframes zoomInLandscape {
     from {
       opacity: 0;
-      transform: rotate(90deg) scale(0.88);
+      transform: rotate(90deg) scale(0.85);
     }
     to {
       opacity: 1;
@@ -598,38 +599,44 @@
     width: 100%;
     height: 100%;
     padding: 0;
-    border-radius: 14px;
+    border-radius: 18px;
     box-shadow: none;
+    background: transparent;
   }
 
   .landscape-card-stage .card-frame img {
-    border-radius: 14px;
-    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    object-fit: cover;
   }
 
-  .modal-close-floating {
+  /* ปุ่มย้อนกลับ < มุมล่างซ้ายตามแบบในรูป */
+  .modal-back-btn {
     position: fixed;
-    top: calc(16px + env(safe-area-inset-top));
-    right: 16px;
-    width: 40px;
-    height: 40px;
+    bottom: calc(28px + env(safe-area-inset-bottom));
+    left: 20px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    border: 1.5px solid rgba(255, 255, 255, 0.35);
-    background: rgba(16, 20, 58, 0.75);
-    color: #fff;
-    font-size: 18px;
-    font-weight: 700;
+    border: none;
+    background: rgba(255, 255, 255, 0.32);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   }
 
-  /* กรณีเปิดบนหน้าจอแนวนอนอยู่แล้ว (Desktop / Tablet แนวนอน) */
+  /* กรณีเปิดบนหน้าจอแนวนอนอยู่แล้ว */
   @media (orientation: landscape) {
     .landscape-card-stage {
-      width: min(84vw, 620px);
+      width: min(88vw, calc(86vh * 1.586));
+      height: min(calc(88vw / 1.586), 86vh);
       transform: rotate(0deg);
       animation: none;
     }
@@ -866,7 +873,11 @@
 
 <!-- Modal ขยายรูปบัตรแนวนอน -->
 <div class="modal-backdrop" id="cardModal" onclick="closeCardModal()">
-  <button type="button" class="modal-close-floating" onclick="closeCardModal()" aria-label="ปิด">✕</button>
+  <button type="button" class="modal-back-btn" onclick="closeCardModal()" aria-label="ย้อนกลับ">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+  </button>
   <div class="landscape-card-stage" onclick="event.stopPropagation()">
     <div id="modalCardClone" style="width:100%; height:100%;"></div>
   </div>
