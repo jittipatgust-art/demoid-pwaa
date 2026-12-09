@@ -18,15 +18,16 @@
 <style>
   :root {
     --navy: #2d3480;
-    --navy-pill: rgba(14, 18, 52, 0.42);
+    --navy-dark: #222866;
+    --navy-pill: rgba(16, 20, 58, 0.45);
     --online-green: #16b942;
     --badge-red: #ef4444;
     --surface: #ffffff;
-    --surface-soft: #eff1f8;
+    --surface-soft: #f2f3f8;
     --ink: #1e2235;
     --ink-muted: #6b7280;
-    --ink-disabled: #c5c9d6;
-    --line: #e6e8f0;
+    --ink-disabled: #c4c8d4;
+    --line: #e5e7ef;
   }
 
   * {
@@ -75,12 +76,31 @@
     height: 46px;
     border-radius: 50%;
     background: #fff;
-    border: 2px solid rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(255, 255, 255, 0.9);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     overflow: hidden;
+    position: relative;
+  }
+
+  .avatar-circle img.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Fallback ครอปใบหน้าจากรูปบัตรอัตโนมัติถ้ายังไม่ได้อัปโหลด profile.png */
+  .avatar-circle img.card-face-fallback {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 88% 60%;
+    transform: scale(4.2);
+    transform-origin: 88% 58%;
+    display: none;
   }
 
   .user-meta {
@@ -95,7 +115,7 @@
     align-items: center;
     gap: 6px;
     font-size: 13px;
-    color: rgba(255, 255, 255, 0.92);
+    color: rgba(255, 255, 255, 0.9);
   }
 
   .online-badge {
@@ -149,9 +169,9 @@
     border: 2px solid var(--navy);
   }
 
-  /* 2. ID Card Section (เต็มใบขอบมน ไม่มีกรอบขาวหนา) */
+  /* 2. Card Showcase */
   .card-section {
-    padding: 2px 16px 18px;
+    padding: 4px 16px 18px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -160,17 +180,19 @@
   .card-frame {
     width: 100%;
     aspect-ratio: 1.586 / 1;
-    border-radius: 14px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 6px;
     box-shadow: 0 12px 26px rgba(10, 14, 45, 0.35);
     overflow: hidden;
     position: relative;
-    background: #e5e7eb;
   }
 
   .card-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    border-radius: 12px;
     display: block;
   }
 
@@ -178,14 +200,65 @@
   .card-fallback {
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, #f3f6fb 0%, #dce6f5 100%);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0b6e45 0%, #085535 72%, #f8faf9 72%, #f8faf9 100%);
+    position: relative;
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    padding: 18px;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .card-fallback-hole {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.25);
+  }
+
+  .card-fallback-title {
+    margin-left: auto;
+    margin-right: 14%;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #111827;
+    background: rgba(255,255,255,0.88);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  .card-fallback-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #0b6e45;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--navy);
+    font-size: 10px;
+    font-weight: 800;
     text-align: center;
-    padding: 16px;
+    line-height: 1.1;
+  }
+
+  .card-fallback-strip {
+    position: absolute;
+    bottom: 24px;
+    right: 0;
+    width: 28%;
+    height: 30px;
+    background: #cbd5e1;
   }
 
   .card-controls {
@@ -225,7 +298,7 @@
     cursor: pointer;
   }
 
-  /* 3. Main White Bottom Sheet */
+  /* 3. Main White Sheet */
   .main-sheet {
     flex: 1;
     background: var(--surface);
@@ -302,7 +375,7 @@
   }
 
   .service-item.disabled .service-circle {
-    background: #f5f6fa;
+    background: #f6f7fa;
     color: var(--ink-disabled);
   }
 
@@ -476,42 +549,90 @@
     border: 3px solid #fff;
   }
 
-  /* Modal ขยายรูปบัตร */
+  /* Modal ขยายรูปบัตรเป็นแนวนอนเต็มจอ (Landscape) */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(10, 14, 35, 0.88);
+    background: rgba(15, 18, 45, 0.72);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 20px;
-    z-index: 50;
+    z-index: 999;
+    overflow: hidden;
   }
 
   .modal-backdrop.open {
     display: flex;
   }
 
-  .modal-card {
-    width: 100%;
-    max-width: 440px;
-    background: #fff;
-    border-radius: 16px;
+  .landscape-card-stage {
+    /* ขนาดการ์ดตอนหมุน 90 องศาบนหน้าจอมือถือแนวตั้ง */
+    width: min(82vh, 560px);
+    aspect-ratio: 1.586 / 1;
+    transform: rotate(90deg);
+    background: #ffffff;
+    border-radius: 20px;
     padding: 8px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: zoomInLandscape 0.22s ease-out;
   }
 
-  .modal-close {
-    margin-top: 10px;
+  @keyframes zoomInLandscape {
+    from {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.88);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(90deg) scale(1);
+    }
+  }
+
+  .landscape-card-stage .card-frame {
     width: 100%;
-    padding: 10px;
-    border: none;
-    border-radius: 10px;
-    background: var(--navy);
+    height: 100%;
+    padding: 0;
+    border-radius: 14px;
+    box-shadow: none;
+  }
+
+  .landscape-card-stage .card-frame img {
+    border-radius: 14px;
+    object-fit: contain;
+  }
+
+  .modal-close-floating {
+    position: fixed;
+    top: calc(16px + env(safe-area-inset-top));
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    background: rgba(16, 20, 58, 0.75);
     color: #fff;
-    font-family: inherit;
-    font-size: 14px;
+    font-size: 18px;
     font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
+    z-index: 1000;
+  }
+
+  /* กรณีเปิดบนหน้าจอแนวนอนอยู่แล้ว (Desktop / Tablet แนวนอน) */
+  @media (orientation: landscape) {
+    .landscape-card-stage {
+      width: min(84vw, 620px);
+      transform: rotate(0deg);
+      animation: none;
+    }
   }
 </style>
 </head>
@@ -522,18 +643,17 @@
   <header class="app-header">
     <div class="header-left">
       <div class="avatar-circle">
-        <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-          <path d="M9 32C9.8 26.8 13.5 24 18 24C22.5 24 26.2 26.8 27 32" fill="#1e2952"/>
-          <circle cx="18" cy="15.5" r="5.5" fill="#f6c4a8"/>
-          <path d="M12 14.5C12 10.5 14.8 8 18.5 8C21.8 8 24.2 10.1 24.5 13.5C22.5 12.6 19.5 12.3 16.5 12.8C14.6 13.1 13.2 13.8 12 14.5Z" fill="#6b3e26"/>
-        </svg>
+        <!-- 1. ถ้าอัปโหลดรูปหน้าตัวเองชื่อ profile.png จะแสดงรูปนี้ทันที -->
+        <img src="profile.png" alt="รูปโปรไฟล์" class="profile-img" onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='block';">
+        <!-- 2. ถ้ายังไม่มี profile.png จะดึงรูปใบหน้าจาก card.png มาแสดงแทนให้อัตโนมัติ -->
+        <img src="card.png" alt="รูปโปรไฟล์จากบัตร" id="avatarFallback" class="card-face-fallback" onerror="this.style.display='none';">
       </div>
       <div class="user-meta">
         <div class="greeting-line">
           <span>สวัสดี</span>
           <span class="online-badge">ONLINE</span>
         </div>
-        <h1 class="user-name">นายสมดุล บาลานซ์</h1>
+        <h1 class="user-name">คุณ จิตติพัฒน์ กาญจนวิกัติ</h1>
       </div>
     </div>
 
@@ -557,11 +677,12 @@
   <!-- Card Section -->
   <section class="card-section">
     <div class="card-frame" id="cardContainer">
-      <!-- อัปโหลดรูปบัตรตั้งชื่อไฟล์ว่า card.png ไว้ในโฟลเดอร์เดียวกับ index.html -->
       <img src="card.png" alt="รูปบัตร" onerror="this.style.display='none'; document.getElementById('fallbackCard').style.display='flex';">
       <div class="card-fallback" id="fallbackCard" style="display:none;">
-        <strong>ไม่พบไฟล์รูปภาพ card.png</strong>
-        <span style="font-size:12px; margin-top:4px;">อัปโหลดรูปบัตรตั้งชื่อ card.png ไว้ใน GitHub เพื่อแสดงผล</span>
+        <div class="card-fallback-hole"></div>
+        <div class="card-fallback-title">MEMBER CARD</div>
+        <div class="card-fallback-badge">DEMO<br>CARD</div>
+        <div class="card-fallback-strip"></div>
       </div>
     </div>
 
@@ -657,10 +778,9 @@
     <!-- Banner -->
     <div class="banner-wrap">
       <div class="banner-box">
-        <!-- อัปโหลดรูปแบนเนอร์ตั้งชื่อไฟล์ว่า banner.png ไว้ในโฟลเดอร์เดียวกับ index.html -->
         <img src="banner.png" alt="แบนเนอร์ประชาสัมพันธ์" onerror="this.style.display='none';">
         <h3>แบนเนอร์ประชาสัมพันธ์</h3>
-        <p>อัปโหลดรูปตั้งชื่อ banner.png เพื่อเปลี่ยนภาพแบนเนอร์</p>
+        <p>สามารถอัปโหลดรูปชื่อ banner.png เพื่อเปลี่ยนภาพแบนเนอร์นี้ได้</p>
       </div>
       <div class="banner-dots">
         <span class="dot"></span>
@@ -744,11 +864,11 @@
   </nav>
 </div>
 
-<!-- Modal ขยายรูปบัตร -->
+<!-- Modal ขยายรูปบัตรแนวนอน -->
 <div class="modal-backdrop" id="cardModal" onclick="closeCardModal()">
-  <div class="modal-card" onclick="event.stopPropagation()">
-    <div id="modalCardClone"></div>
-    <button type="button" class="modal-close" onclick="closeCardModal()">ปิดหน้าต่าง</button>
+  <button type="button" class="modal-close-floating" onclick="closeCardModal()" aria-label="ปิด">✕</button>
+  <div class="landscape-card-stage" onclick="event.stopPropagation()">
+    <div id="modalCardClone" style="width:100%; height:100%;"></div>
   </div>
 </div>
 
@@ -756,7 +876,7 @@
   function openCardModal() {
     const source = document.getElementById('cardContainer').innerHTML;
     const target = document.getElementById('modalCardClone');
-    target.innerHTML = '<div class="card-frame" style="box-shadow:none;">' + source + '</div>';
+    target.innerHTML = '<div class="card-frame">' + source + '</div>';
     document.getElementById('cardModal').classList.add('open');
   }
 
