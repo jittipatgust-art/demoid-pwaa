@@ -30,7 +30,7 @@
     --line: #e5e7ef;
   }
 
-- {
+  * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
   }
@@ -51,32 +51,32 @@
     background: var(--navy);
     display: flex;
     flex-direction: column;
-    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
   }
 
-  /* 1. Header */
+  /* 1. Header — ปรับให้กระชับเท่าต้นแบบ */
   .app-header {
-    padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+    padding: calc(6px + env(safe-area-inset-top)) 16px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     color: #fff;
   }
 
   .header-left {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     min-width: 0;
   }
 
   .avatar-circle {
-    width: 46px;
-    height: 46px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     background: #fff;
-    border: 2px solid rgba(255, 255, 255, 0.9);
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -92,7 +92,6 @@
     display: block;
   }
 
-  /* Fallback ครอปใบหน้าจากรูปบัตรอัตโนมัติถ้ายังไม่ได้อัปโหลด profile.png */
   .avatar-circle img.card-face-fallback {
     width: 100%;
     height: 100%;
@@ -106,7 +105,7 @@
   .user-meta {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
     min-width: 0;
   }
 
@@ -114,23 +113,23 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 13px;
+    font-size: 11.5px;
     color: rgba(255, 255, 255, 0.9);
   }
 
   .online-badge {
     background: var(--online-green);
     color: #fff;
-    font-size: 9px;
+    font-size: 8px;
     font-weight: 700;
-    padding: 2px 8px;
+    padding: 1.5px 7px;
     border-radius: 999px;
     letter-spacing: 0.4px;
   }
 
   .user-name {
     margin: 0;
-    font-size: 18px;
+    font-size: 15.5px;
     font-weight: 800;
     white-space: nowrap;
     overflow: hidden;
@@ -140,13 +139,13 @@
   .header-right {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-shrink: 0;
   }
 
   .circle-btn {
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     border: none;
     background: rgba(255, 255, 255, 0.14);
@@ -158,19 +157,25 @@
     cursor: pointer;
   }
 
+  .circle-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
   .notif-dot {
     position: absolute;
-    top: 4px;
-    right: 4px;
-    width: 9px;
-    height: 9px;
+    top: 3px;
+    right: 3px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--badge-red);
-    border: 2px solid var(--navy);
+    border: 1.5px solid var(--navy);
   }
-/* 2. Card Showcase (หน้าหลัก) */
+
+  /* 2. Card Showcase — ปรับระยะขอบให้ขนาดบัตรเท่าต้นแบบ */
   .card-section {
-    padding: 4px 16px 18px;
+    padding: 2px 26px 14px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -178,12 +183,12 @@
 
   .card-frame {
     width: 100%;
-    aspect-ratio: 1.586 / 1; /* ล็อกสัดส่วนกรอบให้เป็นบัตรมาตรฐาน */
+    aspect-ratio: 1.586 / 1;
     background: transparent;
-    border-radius: 16px;
+    border-radius: 14px;
     padding: 0;
-    box-shadow: 0 12px 26px rgba(10, 14, 45, 0.35);
-    overflow: hidden; /* ตัดขอบใสส่วนเกินที่ล้นกรอบออก */
+    box-shadow: 0 10px 22px rgba(10, 14, 45, 0.35);
+    overflow: hidden;
     position: relative;
   }
 
@@ -191,11 +196,11 @@
     width: 100%;
     height: 100%;
     object-fit: fill;
-    /* ขยาย 9.5% เพื่อดันขอบบัตรให้ไปชนกับขอบกรอบพอดีเป๊ะ */
     transform: scale(1.095);
     transform-origin: center center;
     display: block;
   }
+
   /* การ์ดจำลองกรณีไม่มีไฟล์ card.png */
   .card-fallback {
     width: 100%;
@@ -265,13 +270,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    margin-top: 14px;
+    gap: 10px;
+    margin-top: 11px;
   }
 
   .ctrl-icon-btn {
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     border: none;
     background: var(--navy-pill);
@@ -282,36 +287,46 @@
     cursor: pointer;
   }
 
+  .ctrl-icon-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
   .expand-pill-btn {
-    height: 34px;
-    padding: 0 18px;
+    height: 30px;
+    padding: 0 14px;
     border-radius: 999px;
     border: none;
     background: var(--navy-pill);
     color: #fff;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     cursor: pointer;
   }
 
-  /* 3. Main White Sheet */
+  .expand-pill-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* 3. Main White Sheet — ปรับระยะให้เห็นหัวข้อประกาศทั้งหมดพอดี */
   .main-sheet {
     flex: 1;
     background: var(--surface);
-    border-radius: 26px 26px 0 0;
-    padding: 10px 18px 24px;
+    border-radius: 22px 22px 0 0;
+    padding: 8px 16px 18px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 14px;
   }
 
   .sheet-grabber {
-    width: 48px;
-    height: 4px;
+    width: 42px;
+    height: 3.5px;
     border-radius: 999px;
     background: #e2e5ef;
     margin: 0 auto 2px;
@@ -321,18 +336,18 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
 
   .section-head h2 {
     margin: 0;
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 800;
     color: var(--ink);
   }
 
   .section-link {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--ink-muted);
     text-decoration: none;
     display: flex;
@@ -344,21 +359,21 @@
   .service-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+    gap: 8px;
   }
 
   .service-item {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     text-align: center;
     cursor: pointer;
   }
 
   .service-circle {
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     background: var(--surface-soft);
     color: var(--navy);
@@ -367,10 +382,15 @@
     justify-content: center;
   }
 
+  .service-circle svg {
+    width: 22px;
+    height: 22px;
+  }
+
   .service-label {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 1.25;
     color: var(--ink);
   }
 
@@ -388,16 +408,16 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 7px;
   }
 
   .banner-box {
     width: 100%;
-    height: 112px;
-    border-radius: 16px;
+    height: 92px;
+    border-radius: 14px;
     background: linear-gradient(125deg, #27272a 0%, #18181b 100%);
     color: #fff;
-    padding: 16px 20px;
+    padding: 12px 16px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -416,33 +436,33 @@
   }
 
   .banner-box h3 {
-    margin: 0 0 4px;
-    font-size: 16px;
+    margin: 0 0 3px;
+    font-size: 14px;
     font-weight: 700;
     color: #f4f4f5;
   }
 
   .banner-box p {
     margin: 0;
-    font-size: 11px;
+    font-size: 10.5px;
     color: #a1a1aa;
   }
 
   .banner-dots {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
 
   .dot {
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
     border-radius: 50%;
     background: #d1d5db;
   }
 
   .dot.active {
-    width: 24px;
+    width: 20px;
     border-radius: 999px;
     background: var(--navy);
   }
@@ -450,18 +470,18 @@
   /* Announcements */
   .announce-card {
     border: 1.5px solid #c7d0ee;
-    border-radius: 14px;
-    padding: 12px 14px;
+    border-radius: 12px;
+    padding: 10px 12px;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     background: #fff;
   }
 
   .announce-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
     background: #eef1fb;
     color: var(--navy);
     display: flex;
@@ -472,17 +492,17 @@
 
   .announce-info h4 {
     margin: 0 0 2px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
   }
 
   .announce-info p {
     margin: 0;
-    font-size: 12px;
+    font-size: 11px;
     color: var(--ink-muted);
   }
 
-  /* 4. Fixed Bottom Navigation */
+  /* 4. Fixed Bottom Navigation — ปรับขนาดให้เพรียวเท่าต้นแบบ */
   .bottom-nav {
     position: fixed;
     bottom: 0;
@@ -492,7 +512,7 @@
     max-width: 480px;
     background: #ffffff;
     border-top: 1px solid var(--line);
-    padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     align-items: end;
@@ -503,12 +523,17 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
-    font-size: 11px;
+    gap: 3px;
+    font-size: 10px;
     font-weight: 600;
     color: #374151;
     cursor: pointer;
     position: relative;
+  }
+
+  .nav-item svg {
+    width: 20px;
+    height: 20px;
   }
 
   .nav-item.active {
@@ -517,38 +542,44 @@
 
   .nav-item.active::after {
     content: "";
-    width: 34px;
-    height: 3px;
+    width: 30px;
+    height: 2.5px;
     border-radius: 999px;
     background: var(--navy);
-    margin-top: 2px;
+    margin-top: 1px;
   }
 
   .nav-scan-wrap {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
-    font-size: 11px;
+    gap: 3px;
+    font-size: 10px;
     font-weight: 600;
     color: #374151;
     cursor: pointer;
   }
 
   .scan-fab {
-    width: 54px;
-    height: 54px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     background: var(--navy);
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: -26px;
-    box-shadow: 0 6px 16px rgba(45, 52, 128, 0.35);
-    border: 3px solid #fff;
+    margin-top: -20px;
+    box-shadow: 0 5px 14px rgba(45, 52, 128, 0.35);
+    border: 2.5px solid #fff;
   }
-/* Modal ขยายรูปบัตรเป็นแนวนอนเต็มจอ (Landscape) */
+
+  .scan-fab svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  /* Modal ขยายรูปบัตรเป็นแนวนอนเต็มจอ (Landscape) */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -563,7 +594,7 @@
   .modal-backdrop.open {
     display: flex;
   }
-/* Modal ขยายรูปบัตรเป็นแนวนอนเต็มจอ (Landscape) */
+
   .landscape-card-stage {
     width: min(82vh, calc(90vw * 1.586)) !important;
     height: min(calc(82vh / 1.586), 90vw) !important;
@@ -596,21 +627,10 @@
     width: 100% !important;
     height: 100% !important;
     object-fit: fill;
-    /* ขยายเท่ากับหน้าหลักเพื่อให้เต็มกรอบแนวนอนพอดี */
     transform: scale(1.095);
     transform-origin: center center;
   }
 
-  /* กรณีเปิดบนหน้าจอแนวนอนอยู่แล้ว */
-  @media (orientation: landscape) {
-    .landscape-card-stage {
-      width: min(86vw, calc(84vh * 1.586)) !important;
-      height: min(calc(86vw / 1.586), 84vh) !important;
-      transform: rotate(0deg);
-    }
-  }
-  
-  /* ปุ่มย้อนกลับ < มุมล่างซ้าย */
   .modal-back-btn {
     position: fixed;
     bottom: calc(28px + env(safe-area-inset-bottom));
@@ -631,16 +651,13 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   }
 
-  /* กรณีเปิดบนหน้าจอแนวนอนอยู่แล้ว */
   @media (orientation: landscape) {
     .landscape-card-stage {
-      width: min(88vw, calc(86vh * 1.586));
-      height: min(calc(88vw / 1.586), 86vh);
+      width: min(86vw, calc(84vh * 1.586)) !important;
+      height: min(calc(86vw / 1.586), 84vh) !important;
       transform: rotate(0deg);
-      animation: none;
     }
   }
-
 </style>
 </head>
 <body>
