@@ -168,8 +168,7 @@
     background: var(--badge-red);
     border: 2px solid var(--navy);
   }
-
- /* 2. Card Showcase */
+ /* 2. Card Showcase (หน้าหลัก — ปรับกรอบให้พอดีกับรูปบัตร 100%) */
   .card-section {
     padding: 4px 16px 18px;
     display: flex;
@@ -179,7 +178,7 @@
 
   .card-frame {
     width: 100%;
-    aspect-ratio: 1.586 / 1;
+    height: auto; /* ให้ความสูงปรับตามสัดส่วนจริงของรูป ไม่ตัดขอบล่าง */
     background: transparent;
     border-radius: 16px;
     padding: 0;
@@ -190,14 +189,11 @@
 
   .card-frame img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* ขยายรูปเพื่อตัดขอบใสส่วนเกินรอบบัตรออก (ปรับเลข 1.18 ได้ตามสัดส่วนจริง) */
-    transform: scale(1.18);
-    transform-origin: center center;
+    height: auto; /* แสดงรูปเต็มใบ 100% ไม่มีส่วนไหนโดนตัด */
     display: block;
+    border-radius: 16px;
+    transform: none;
   }
-
   /* การ์ดจำลองกรณีไม่มีไฟล์ card.png */
   .card-fallback {
     width: 100%;
@@ -565,9 +561,10 @@
   .modal-backdrop.open {
     display: flex;
   }
+ /* Modal ขยายรูปบัตรเป็นแนวนอนเต็มจอ (Landscape — พอดีขอบ 100%) */
   .landscape-card-stage {
     width: 82vh !important;
-    height: min(50vh, 92vw) !important;
+    height: auto !important; /* ให้ความสูงปรับตามสัดส่วนจริงของรูปเมื่อหมุน 90 องศา */
     max-width: none !important;
     max-height: none !important;
     flex-shrink: 0 !important;
@@ -580,28 +577,34 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    animation: zoomInLandscape 0.22s ease-out;
     overflow: hidden;
   }
 
   .landscape-card-stage .card-frame {
     width: 100% !important;
-    height: 100% !important;
-    aspect-ratio: unset !important;
+    height: auto !important;
     padding: 0 !important;
     border-radius: 18px;
     box-shadow: none;
     background: transparent;
   }
 
- .landscape-card-stage .card-frame img {
+  .landscape-card-stage .card-frame img {
     width: 100% !important;
-    height: 100% !important;
-    object-fit: cover;
-    transform: scale(1.18);
-    transform-origin: center center;
+    height: auto !important;
+    display: block;
+    border-radius: 18px;
+    transform: none;
   }
-  
+
+  /* กรณีเปิดบนหน้าจอแนวนอนอยู่แล้ว */
+  @media (orientation: landscape) {
+    .landscape-card-stage {
+      width: min(86vw, 720px) !important;
+      height: auto !important;
+      transform: rotate(0deg);
+    }
+  }
 
   
   /* ปุ่มย้อนกลับ < มุมล่างซ้าย */
