@@ -170,7 +170,7 @@
   }
 
 /* 2. Card Showcase */
-  .card-section {
+.card-section {
     padding: 4px 16px 18px;
     display: flex;
     flex-direction: column;
@@ -179,7 +179,7 @@
 
   .card-frame {
     width: 100%;
-    aspect-ratio: 1.586 / 1;
+    aspect-ratio: 1.586 / 1; /* สัดส่วนมาตรฐานบัตรประชาชน */
     background: transparent;
     border-radius: 16px;
     padding: 0;
@@ -191,10 +191,9 @@
   .card-frame img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    /* ขยายรูปเพื่อตัดขอบใสส่วนเกินรอบบัตรออก (ปรับเลข 1.18 ได้ตามสัดส่วนจริง) */
-    transform: scale(1.18);
-    transform-origin: center center;
+    object-fit: cover; /* เต็มกรอบพอดีโดยไม่เสียสัดส่วน */
+    transform: none;   /* ยกเลิกการซูมที่ทำให้ขอบล้น */
+    border-radius: 16px;
     display: block;
   }
   /* การ์ดจำลองกรณีไม่มีไฟล์ card.png */
@@ -550,23 +549,9 @@
     border: 3px solid #fff;
   }
 /* Modal ขยายรูปบัตรเป็นแนวนอนเต็มจอ (Landscape) */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(10, 14, 45, 0.42);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 999;
-    overflow: hidden;
-  }
-
-  .modal-backdrop.open {
-    display: flex;
-  }
   .landscape-card-stage {
-    width: 82vh !important;
-    height: min(50vh, 92vw) !important;
+    width: min(82vh, calc(90vw * 1.586)) !important;
+    height: min(calc(82vh / 1.586), 90vw) !important;
     max-width: none !important;
     max-height: none !important;
     flex-shrink: 0 !important;
@@ -579,7 +564,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    animation: zoomInLandscape 0.22s ease-out;
     overflow: hidden;
   }
 
@@ -593,15 +577,13 @@
     background: transparent;
   }
 
- .landscape-card-stage .card-frame img {
+  .landscape-card-stage .card-frame img {
     width: 100% !important;
     height: 100% !important;
     object-fit: cover;
-    transform: scale(1.18);
-    transform-origin: center center;
+    transform: none;   /* ยกเลิกการซูมในโหมดขยายแนวนอนเช่นกัน */
+    border-radius: 18px;
   }
-  
-
   
   /* ปุ่มย้อนกลับ < มุมล่างซ้าย */
   .modal-back-btn {
