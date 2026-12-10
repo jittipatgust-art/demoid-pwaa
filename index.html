@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <title>DemoID — Mobile UI (PWA)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- โหลดฟอนต์ให้เหมือนต้นแบบ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- PWA: เชื่อมต่อ Manifest และสีธีม -->
 <link rel="manifest" href="manifest.json">
@@ -41,9 +45,55 @@
     min-height: 100%;
     background: var(--navy);
     color: var(--ink);
-    font-family: 'Noto Sans Thai', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    /* ใช้ Prompt เป็นหลัก และ Kanit เป็นตัวรอง */
+    font-family: 'Prompt', 'Kanit', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 
+  /* ปรับน้ำหนักฟอนต์ชื่อผู้ใช้และหัวข้อให้พอดีกับต้นแบบ */
+  .user-name {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .service-label {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .expand-pill-btn {
+    height: 30px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: none;
+    background: var(--navy-pill);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .nav-item, .nav-scan-wrap {
+    font-weight: 500;
+  }
   .app-shell {
     max-width: 480px;
     margin: 0 auto;
