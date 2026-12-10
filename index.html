@@ -169,7 +169,7 @@
     border: 2px solid var(--navy);
   }
 
-  /* 2. Card Showcase */
+/* 2. Card Showcase */
   .card-section {
     padding: 4px 16px 18px;
     display: flex;
@@ -188,14 +188,15 @@
     position: relative;
   }
 
- .card-frame img {
+  .card-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 16px;
+    /* ขยายรูปเพื่อตัดขอบใสส่วนเกินรอบบัตรออก (ปรับเลข 1.18 ได้ตามสัดส่วนจริง) */
+    transform: scale(1.18);
+    transform-origin: center center;
     display: block;
   }
-
   /* การ์ดจำลองกรณีไม่มีไฟล์ card.png */
   .card-fallback {
     width: 100%;
@@ -592,11 +593,12 @@
     background: transparent;
   }
 
-  .landscape-card-stage .card-frame img {
+ .landscape-card-stage .card-frame img {
     width: 100% !important;
     height: 100% !important;
-    border-radius: 18px;
-    object-fit: fill;
+    object-fit: cover;
+    transform: scale(1.18);
+    transform-origin: center center;
   }
   
 
